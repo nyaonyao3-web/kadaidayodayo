@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>こころと体調の見える化Web | Cocolog デモ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="phone-frame">
+      <nav class="demo-nav" aria-label="画面切り替え">
+        <button type="button" class="demo-nav__btn is-active" data-screen-target="screen-top">トップ</button>
+        <button type="button" class="demo-nav__btn" data-screen-target="screen-user">利用者</button>
+        <button type="button" class="demo-nav__btn" data-screen-target="screen-staff">職員</button>
+      </nav>
+
+      <section id="screen-top" class="screen is-active">
+        <header class="app-header">
+          <span class="header-right-placeholder"></span>
+          <h1 class="app-title">Cocolog デモ</h1>
+          <span class="header-right-placeholder"></span>
+        </header>
+        <main class="app-main">
+          <section class="card">
+            <span class="badge">DX支援デモ</span>
+            <h2 class="hero-title">記録を見える化し、支援の質を高める</h2>
+            <p class="hero-text">利用者が記録したデータを、職員が週単位で振り返るシミュレーションができます。</p>
+            <div class="stack-buttons">
+              <button type="button" class="btn btn-primary btn-block" data-screen-target="screen-user">利用者として記録する</button>
+              <button type="button" class="btn btn-secondary btn-block" data-screen-target="screen-staff">職員として確認する</button>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <section id="screen-user" class="screen">
+        <header class="app-header">
+          <button class="icon-button" type="button" data-screen-target="screen-top">←</button>
+          <h1 class="app-title">今日の記録</h1>
+          <span id="saveStatus" class="save-status">未保存</span>
+        </header>
+        <main class="app-main has-bottom-bar">
+          <form id="userForm">
+            <section class="card">
+              <label class="form-label">日付</label>
+              <input id="recordDate" name="recordDate" class="form-input" type="date" />
+            </section>
+            <section class="card">
+              <h2 class="section-title">活動メモ</h2>
+              <textarea id="freeNote" name="freeNote" class="form-textarea" placeholder="今日の出来事など"></textarea>
+              <button type="button" class="btn btn-ghost btn-block" id="btnAiSummary">AIで文章を整理する</button>
+              <div class="ai-result" id="aiSummaryResult" hidden>
+                <p id="aiSummaryText"></p>
+              </div>
+            </section>
+          </form>
+        </main>
+        <footer class="bottom-action">
+          <button type="button" class="btn btn-primary flex-1" id="btnSubmitRecord">記録を送信</button>
+        </footer>
+      </section>
+
+      <section id="screen-staff" class="screen">
+        <header class="app-header">
+          <button class="icon-button" type="button" data-screen-target="screen-top">←</button>
+          <h1 class="app-title">支援員確認</h1>
+        </header>
+        <main class="app-main has-bottom-bar">
+          <section class="card">
+            <div class="form-group">
+              <label class="form-label">対象利用者</label>
+              <select id="staffUserSelect" class="form-select">
+                <option value="U001">山田 花子</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">表示週</label>
+              <select id="staffWeekSelect" class="form-select"></select>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="section-title">週サマリー</h2>
+            <div class="summary-grid">
+              <div class="summary-item"><span class="summary-label">平均睡眠</span><strong id="avgSleepValue">-</strong></div>
+              <div class="summary-item"><span class="summary-label">平均歩数</span><strong id="avgStepsValue">-</strong></div>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="section-title">AI自動分析</h2>
+            <div id="staffAiSummary" class="ai-summary-box"></div>
+          </section>
+          <div id="dailyRecordsContainer"></div>
+        </main>
+      </section>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
